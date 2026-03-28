@@ -1,0 +1,80 @@
+.cake-image-wrap.interactive-cake {
+  cursor: default;
+  outline: none;
+}
+
+.cake-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cake-twinkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(13px * var(--size));
+  height: calc(13px * var(--size));
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 241, 184, 0.98), rgba(232, 175, 58, 0.96));
+  box-shadow: 0 0 10px rgba(244, 196, 94, 0.82), 0 0 26px rgba(184, 127, 25, 0.44);
+  opacity: 0.32;
+  animation: cake-twinkle 2.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation-delay: var(--delay);
+}
+
+.cake-twinkle::before,
+.cake-twinkle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: rgba(255, 223, 142, 0.95);
+}
+
+.cake-twinkle::before {
+  width: 2px;
+  height: calc(18px * var(--size));
+}
+
+.cake-twinkle::after {
+  width: calc(18px * var(--size));
+  height: 2px;
+}
+
+
+@keyframes cake-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.66);
+  }
+
+  38% {
+    opacity: 0.74;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.88);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.04);
+  }
+
+  76% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.8);
+  }
+}
+
+@media (max-width: 768px) {
+}
+
+@media (max-width: 480px) {
+  .cake-twinkle {
+    width: calc(10px * var(--size));
+    height: calc(10px * var(--size));
+  }
+}
